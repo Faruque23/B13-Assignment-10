@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "../context/AuthContext";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -12,6 +13,7 @@ const navLinks = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { isAuthenticated, user, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") {
@@ -20,9 +22,6 @@ export default function Navbar() {
 
     return window.localStorage.getItem("tb-theme") || "light";
   });
-
-  // Replace with real auth state from your auth provider.
-  const currentUser = null;
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -73,16 +72,16 @@ export default function Navbar() {
           >
             {theme === "light" ? "Dark" : "Light"}
           </button>
-          {currentUser ? (
+          {isAuthenticated ? (
             <div className="group relative">
               <button
                 type="button"
                 className="flex items-center gap-2 rounded-full border border-teal-100 bg-surface-soft px-2 py-1"
               >
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
-                  {currentUser.name.slice(0, 1)}
+                  {user.name.slice(0, 1)}
                 </span>
-                <span className="pr-2 text-sm font-medium">{currentUser.name}</span>
+                <span className="pr-2 text-sm font-medium">{user.name}</span>
               </button>
               <div className="invisible absolute right-0 top-full z-10 mt-2 w-40 rounded-lg border border-teal-100 bg-surface p-2 opacity-0 shadow-sm transition group-hover:visible group-hover:opacity-100">
                 <Link
@@ -93,6 +92,7 @@ export default function Navbar() {
                 </Link>
                 <button
                   type="button"
+                  onClick={logout}
                   className="block w-full rounded-md px-2 py-2 text-left text-sm hover:bg-surface-soft"
                 >
                   Logout

@@ -1,6 +1,18 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAuth } from "../../context/AuthContext";
 
 export default function RegisterPage() {
+  const router = useRouter();
+  const { loginAsDemo } = useAuth();
+
+  const handleRegister = () => {
+    loginAsDemo("user");
+    router.push("/");
+  };
+
   return (
     <section className="mx-auto w-full max-w-md px-4 pb-14 pt-10 sm:px-6">
       <div className="rounded-2xl border border-teal-100 bg-surface p-6 shadow-sm">
@@ -34,6 +46,7 @@ export default function RegisterPage() {
           </label>
           <button
             type="button"
+            onClick={handleRegister}
             className="w-full rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white"
           >
             Register

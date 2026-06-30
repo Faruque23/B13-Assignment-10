@@ -1,6 +1,18 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAuth } from "../../context/AuthContext";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const { loginAsDemo } = useAuth();
+
+  const handleDemoLogin = (role) => {
+    loginAsDemo(role);
+    router.push("/dashboard");
+  };
+
   return (
     <section className="mx-auto w-full max-w-md px-4 pb-14 pt-10 sm:px-6">
       <div className="rounded-2xl border border-teal-100 bg-surface p-6 shadow-sm">
@@ -27,15 +39,24 @@ export default function LoginPage() {
           </label>
           <button
             type="button"
+            onClick={() => handleDemoLogin("user")}
             className="w-full rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white"
           >
-            Login
+            Login as User (Demo)
           </button>
           <button
             type="button"
+            onClick={() => handleDemoLogin("vendor")}
             className="w-full rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700"
           >
-            Continue with Google
+            Login as Vendor (Demo)
+          </button>
+          <button
+            type="button"
+            onClick={() => handleDemoLogin("admin")}
+            className="w-full rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700"
+          >
+            Login as Admin (Demo)
           </button>
         </form>
 
