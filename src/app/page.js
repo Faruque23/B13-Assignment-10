@@ -1,4 +1,4 @@
-import HeroSection from "../components/home/HeroSection";
+import HeroSlider from "../components/home/HeroSlider";
 import SectionHeading from "../components/home/SectionHeading";
 import TicketCard from "../components/home/TicketCard";
 import { advertisedTickets, latestTickets } from "../data/tickets";
@@ -13,7 +13,7 @@ const trustHighlights = [
 export default function Home() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-4 pb-14 pt-10 sm:px-6 lg:px-8">
-      <HeroSection />
+      <HeroSlider />
 
       <section>
         <SectionHeading
