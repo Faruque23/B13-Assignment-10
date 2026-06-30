@@ -1,11 +1,27 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    if (typeof window === "undefined") {
+      return null;
+    }
+
+    const saved = window.localStorage.getItem("tb-auth-user");
+    return saved ? JSON.parse(saved) : null;
+  });
+
+  useEffect(() => {
+    if (user) {
+      window.localStorage.setItem("tb-auth-user", JSON.stringify(user));
+      return;
+    }
+
+    window.localStorage.removeItem("tb-auth-user");
+  }, [user]);
 
   const loginAsDemo = (role = "user") => {
     setUser({
