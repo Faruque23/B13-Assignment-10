@@ -135,3 +135,5 @@ export const latestTickets = [
     perks: ["Pantry", "Extra Legroom"],
   },
 ];
+
+export const allTickets = [...advertisedTickets, ...latestTickets];
