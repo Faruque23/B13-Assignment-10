@@ -154,22 +154,38 @@ export default function Navbar() {
             >
               Switch to {theme === "light" ? "Dark" : "Light"} mode
             </button>
-            <div className="grid grid-cols-2 gap-2">
-              <Link
-                href="/login"
-                className="rounded-md border border-teal-200 px-3 py-2 text-center text-sm font-semibold text-brand-strong"
-                onClick={() => setIsOpen(false)}
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                className="rounded-md bg-brand px-3 py-2 text-center text-sm font-semibold text-white"
-                onClick={() => setIsOpen(false)}
-              >
-                Register
-              </Link>
-            </div>
+            {isAuthenticated ? (
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/dashboard"
+                  className="rounded-md border border-teal-200 px-3 py-2 text-center text-sm font-semibold text-brand-strong"
+                >
+                  Dashboard
+                </Link>
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="rounded-md bg-brand px-3 py-2 text-center text-sm font-semibold text-white"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/login"
+                  className="rounded-md border border-teal-200 px-3 py-2 text-center text-sm font-semibold text-brand-strong"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  className="rounded-md bg-brand px-3 py-2 text-center text-sm font-semibold text-white"
+                >
+                  Register
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
