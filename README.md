@@ -52,6 +52,8 @@ Expected variables (example names):
 - `NEXT_PUBLIC_IMGBB_KEY`
 - `NEXT_PUBLIC_AUTH_GOOGLE_CLIENT_ID`
 
+API utilities are prepared in `src/lib/apiClient.js` to connect auth, tickets, bookings, and payments endpoints.
+
 ## Run Locally
 
 ```bash
