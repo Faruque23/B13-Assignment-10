@@ -51,6 +51,13 @@ export default function AllTicketsPage() {
     setPage(1);
   };
 
+  const resetFilters = () => {
+    setQuery("");
+    setType("all");
+    setSortByPrice("none");
+    setPage(1);
+  };
+
   return (
     <section className="mx-auto w-full max-w-7xl px-4 pb-14 pt-10 sm:px-6 lg:px-8">
       <SectionHeading
@@ -100,11 +107,31 @@ export default function AllTicketsPage() {
         </label>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {paginated.map((ticket) => (
-          <TicketCard key={ticket.id} ticket={ticket} />
-        ))}
+      <div className="mb-4 flex items-center justify-between rounded-xl border border-teal-100 bg-surface p-3">
+        <p className="text-sm text-slate-600">Matched tickets: {filtered.length}</p>
+        <button
+          type="button"
+          onClick={resetFilters}
+          className="rounded-md border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700"
+        >
+          Reset Filters
+        </button>
       </div>
+
+      {paginated.length > 0 ? (
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {paginated.map((ticket) => (
+            <TicketCard key={ticket.id} ticket={ticket} />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center">
+          <h2 className="text-lg font-bold text-amber-700">No tickets matched</h2>
+          <p className="mt-2 text-sm text-amber-700">
+            Try a different route keyword, transport type, or price sorting option.
+          </p>
+        </div>
+      )}
 
       <div className="mt-6 flex items-center justify-between rounded-xl border border-teal-100 bg-surface p-3">
         <p className="text-sm text-slate-600">
